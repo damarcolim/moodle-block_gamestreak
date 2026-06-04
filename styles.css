@@ -1,0 +1,125 @@
+/* styles.css */
+
+/* Container principal para centralizar os itens */
+.block_gamestreak .gamestreak-container {
+    text-align: center;
+    padding: 15px 0;
+    font-family: sans-serif;
+}
+
+/* O círculo principal onde fica o fogo e o número */
+.block_gamestreak .streak-fire {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+/* Efeito de hover (quando passa o rato) */
+.block_gamestreak .streak-fire:hover {
+    transform: scale(1.1);
+}
+
+/* Estilo para quando a ofensiva está ATIVA (Fogo) */
+.block_gamestreak .streak-fire.active {
+    background: linear-gradient(135deg, #ff9a44, #fc6076);
+    border: 3px solid #ff4e50;
+    animation: pulse-fire 2s infinite; /* Adiciona uma animação suave */
+}
+
+/* Estilo para quando está INATIVA (Gelo) */
+.block_gamestreak .streak-fire.inactive {
+    background: linear-gradient(135deg, #e0eafc, #cfdef3);
+    border: 3px solid #a1c4fd;
+}
+
+/* O ícone (emoji) e o número da ofensiva */
+.block_gamestreak .fire-icon {
+    font-size: 30px;
+    margin-right: 5px;
+}
+
+.block_gamestreak .streak-count {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.block_gamestreak .streak-text {
+    font-size: 14px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Animação CSS simulando a "respiração" do fogo */
+@keyframes pulse-fire {
+    0% { box-shadow: 0 0 0 0 rgba(252, 96, 118, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(252, 96, 118, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(252, 96, 118, 0); }
+}
+/* --- ESTILOS DAS MEDALHAS --- */
+
+.block_gamestreak .gamestreak-medals-container hr {
+    margin: 15px 0 10px 0;
+    border-top: 1px solid #eee;
+}
+
+.block_gamestreak .medals-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.block_gamestreak .medals-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.block_gamestreak .medal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s;
+    cursor: help;
+}
+
+.block_gamestreak .medal:hover {
+    transform: translateY(-3px);
+}
+
+.block_gamestreak .medal-icon {
+    font-size: 24px;
+    margin-bottom: 2px;
+}
+
+.block_gamestreak .medal-days {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Estado Desbloqueado */
+.block_gamestreak .medal.unlocked .medal-icon {
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+.block_gamestreak .medal.unlocked .medal-days {
+    color: #4CAF50; /* Verde de sucesso */
+}
+
+/* Estado Bloqueado */
+.block_gamestreak .medal.locked {
+    opacity: 0.4;
+    filter: grayscale(100%);
+}
+.block_gamestreak .medal.locked .medal-days {
+    color: #999;
+}
